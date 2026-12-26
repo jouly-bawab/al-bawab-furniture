@@ -1,0 +1,6 @@
+{
+  "name": "Al-Bawab Furniture | منجرة البواب",
+  "description": "متجر منجرة البواب للأثاث الخشبي الفاخر والتفصيل حسب الطلب في الأردن — Al-Bawab Furniture e-commerce store and custom woodworking studio in Jordan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

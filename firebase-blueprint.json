@@ -1,0 +1,333 @@
+{
+  "entities": {
+    "Category": {
+      "title": "Category",
+      "description": "Furniture product category in Arabic and English.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-z0-9-]+$" },
+        "nameAr": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "nameEn": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "descriptionAr": { "type": "string", "maxLength": 400 },
+        "descriptionEn": { "type": "string", "maxLength": 400 },
+        "imageUrl": { "type": "string", "maxLength": 1200 },
+        "artworkKey": { "type": "string", "maxLength": 64 },
+        "sortOrder": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "nameAr", "nameEn", "descriptionAr", "descriptionEn", "imageUrl", "artworkKey", "sortOrder", "isActive", "isDemo", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Furniture catalog item priced in JOD with bilingual details and demo flag.",
+      "type": "object",
+      "properties": {
+        "sku": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[A-Z0-9-]+$" },
+        "nameAr": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "nameEn": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "descriptionAr": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "descriptionEn": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "price": { "type": "number" },
+        "compareAtPrice": { "type": "number" },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryNameAr": { "type": "string", "maxLength": 100 },
+        "categoryNameEn": { "type": "string", "maxLength": 100 },
+        "images": { "type": "array" },
+        "artworkKey": { "type": "string", "maxLength": 64 },
+        "colors": { "type": "array" },
+        "materialsAr": { "type": "string", "maxLength": 300 },
+        "materialsEn": { "type": "string", "maxLength": 300 },
+        "dimensions": { "type": "string", "maxLength": 160 },
+        "leadTimeAr": { "type": "string", "maxLength": 120 },
+        "leadTimeEn": { "type": "string", "maxLength": 120 },
+        "stock": { "type": "number" },
+        "isFeatured": { "type": "boolean" },
+        "isActive": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sku", "nameAr", "nameEn", "descriptionAr", "descriptionEn", "price", "compareAtPrice", "categoryId", "categoryNameAr", "categoryNameEn", "images", "artworkKey", "colors", "materialsAr", "materialsEn", "dimensions", "leadTimeAr", "leadTimeEn", "stock", "isFeatured", "isActive", "isDemo", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Isolated PII record for customers placing orders.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 9, "maxLength": 20, "pattern": "^[0-9+\\-\\s]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "address": { "type": "string", "minLength": 3, "maxLength": 400 },
+        "lastOrderNumber": { "type": "string", "maxLength": 40 },
+        "ordersCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "phone", "email", "city", "address", "lastOrderNumber", "ordersCount", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase order with cash-on-delivery payment and frozen price totals.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 6, "maxLength": 32, "pattern": "^ABW-[0-9]{4}-[A-Z0-9]{4,8}$" },
+        "trackingId": { "type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[a-f0-9]+$" },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "customerPhone": { "type": "string", "minLength": 9, "maxLength": 20, "pattern": "^[0-9+\\-\\s]+$" },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "address": { "type": "string", "minLength": 5, "maxLength": 400 },
+        "notes": { "type": "string", "maxLength": 600 },
+        "paymentMethod": { "type": "string", "enum": ["COD"] },
+        "status": { "type": "string", "enum": ["NEW", "CONFIRMED", "PREPARING", "SHIPPED", "COMPLETED", "CANCELLED"] },
+        "subtotal": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "total": { "type": "number" },
+        "currency": { "type": "string", "enum": ["JOD"] },
+        "itemCount": { "type": "number" },
+        "statusHistory": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "trackingId", "customerId", "customerUid", "customerName", "customerPhone", "city", "address", "notes", "paymentMethod", "status", "subtotal", "deliveryFee", "total", "currency", "itemCount", "statusHistory", "createdAt", "updatedAt"]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Immutable snapshot of a purchased product line item linked to an order.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderNumber": { "type": "string", "minLength": 6, "maxLength": 32 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "sku": { "type": "string", "maxLength": 64 },
+        "productNameAr": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "productNameEn": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "unitPrice": { "type": "number" },
+        "quantity": { "type": "number" },
+        "lineTotal": { "type": "number" },
+        "selectedColor": { "type": "string", "maxLength": 80 },
+        "dimensions": { "type": "string", "maxLength": 160 },
+        "imageUrl": { "type": "string", "maxLength": 1200 },
+        "artworkKey": { "type": "string", "maxLength": 64 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "orderNumber", "productId", "sku", "productNameAr", "productNameEn", "unitPrice", "quantity", "lineTotal", "selectedColor", "dimensions", "imageUrl", "artworkKey", "isDemo", "createdAt"]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "PII-free order status projection keyed by SHA-256(orderNumber::normalizedPhone).",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderNumber": { "type": "string", "minLength": 6, "maxLength": 32, "pattern": "^ABW-[0-9]{4}-[A-Z0-9]{4,8}$" },
+        "status": { "type": "string", "enum": ["NEW", "CONFIRMED", "PREPARING", "SHIPPED", "COMPLETED", "CANCELLED"] },
+        "city": { "type": "string", "maxLength": 80 },
+        "itemCount": { "type": "number" },
+        "total": { "type": "number" },
+        "currency": { "type": "string", "enum": ["JOD"] },
+        "statusHistory": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "orderNumber", "status", "city", "itemCount", "total", "currency", "statusHistory", "createdAt", "updatedAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Customer request for a workshop visit or on-site measurement appointment.",
+      "type": "object",
+      "properties": {
+        "referenceCode": { "type": "string", "minLength": 6, "maxLength": 32, "pattern": "^APT-[0-9]{4}-[A-Z0-9]{4,8}$" },
+        "visitType": { "type": "string", "enum": ["WORKSHOP_VISIT", "HOME_MEASUREMENT"] },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 9, "maxLength": 20, "pattern": "^[0-9+\\-\\s]+$" },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "address": { "type": "string", "maxLength": 400 },
+        "preferredDate": { "type": "string", "maxLength": 40 },
+        "preferredTime": { "type": "string", "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 800 },
+        "status": { "type": "string", "enum": ["NEW", "CONFIRMED", "RESCHEDULED", "COMPLETED", "CANCELLED"] },
+        "internalNote": { "type": "string", "maxLength": 800 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referenceCode", "visitType", "customerName", "phone", "city", "address", "preferredDate", "preferredTime", "notes", "status", "internalNote", "createdAt", "updatedAt"]
+    },
+    "CustomRequest": {
+      "title": "CustomRequest",
+      "description": "Bespoke custom furniture fabrication inquiry with optional reference image URL.",
+      "type": "object",
+      "properties": {
+        "referenceCode": { "type": "string", "minLength": 6, "maxLength": 32, "pattern": "^CST-[0-9]{4}-[A-Z0-9]{4,8}$" },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 9, "maxLength": 20, "pattern": "^[0-9+\\-\\s]+$" },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "furnitureType": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "dimensions": { "type": "string", "maxLength": 200 },
+        "budgetRange": { "type": "string", "maxLength": 120 },
+        "referenceImageUrl": { "type": "string", "maxLength": 1200 },
+        "status": { "type": "string", "enum": ["NEW", "REVIEWING", "QUOTED", "IN_PRODUCTION", "COMPLETED", "CANCELLED"] },
+        "estimatedQuote": { "type": "number" },
+        "internalNote": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referenceCode", "customerName", "phone", "city", "furnitureType", "description", "dimensions", "budgetRange", "referenceImageUrl", "status", "estimatedQuote", "internalNote", "createdAt", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized dashboard administrator record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["SUPER_ADMIN", "ADMIN"] },
+        "addedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "displayName", "role", "addedBy", "createdAt", "updatedAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Public storefront branding, contact details, delivery rates, and homepage copy.",
+      "type": "object",
+      "properties": {
+        "storeNameAr": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "storeNameEn": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "whatsapp": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 160 },
+        "addressAr": { "type": "string", "maxLength": 300 },
+        "addressEn": { "type": "string", "maxLength": 300 },
+        "hoursAr": { "type": "string", "maxLength": 200 },
+        "hoursEn": { "type": "string", "maxLength": 200 },
+        "deliveryFee": { "type": "number" },
+        "freeDeliveryThreshold": { "type": "number" },
+        "deliveryNoteAr": { "type": "string", "maxLength": 400 },
+        "deliveryNoteEn": { "type": "string", "maxLength": 400 },
+        "heroTitleAr": { "type": "string", "maxLength": 200 },
+        "heroTitleEn": { "type": "string", "maxLength": 200 },
+        "heroSubtitleAr": { "type": "string", "maxLength": 400 },
+        "heroSubtitleEn": { "type": "string", "maxLength": 400 },
+        "establishedYear": { "type": "string", "maxLength": 12 },
+        "facebookUrl": { "type": "string", "maxLength": 400 },
+        "instagramUrl": { "type": "string", "maxLength": 400 },
+        "tiktokUrl": { "type": "string", "maxLength": 400 },
+        "footerNoteAr": { "type": "string", "maxLength": 400 },
+        "footerNoteEn": { "type": "string", "maxLength": 400 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["storeNameAr", "storeNameEn", "phone", "whatsapp", "email", "addressAr", "addressEn", "hoursAr", "hoursEn", "deliveryFee", "freeDeliveryThreshold", "deliveryNoteAr", "deliveryNoteEn", "heroTitleAr", "heroTitleEn", "heroSubtitleAr", "heroSubtitleEn", "updatedAt"]
+    },
+    "HomepageContent": {
+      "title": "HomepageContent",
+      "description": "Admin-editable bilingual homepage sections, hero buttons, banners, and workshop imagery stored at storeSettings/homepage.",
+      "type": "object",
+      "properties": {
+        "heroTitleAr": { "type": "string", "maxLength": 200 },
+        "heroTitleEn": { "type": "string", "maxLength": 200 },
+        "heroSubtitleAr": { "type": "string", "maxLength": 500 },
+        "heroSubtitleEn": { "type": "string", "maxLength": 500 },
+        "heroImageUrl": { "type": "string", "maxLength": 1200 },
+        "heroPrimaryBtnAr": { "type": "string", "maxLength": 80 },
+        "heroPrimaryBtnEn": { "type": "string", "maxLength": 80 },
+        "heroPrimaryTarget": { "type": "string", "enum": ["shop", "custom-request", "appointments", "contact", "about"] },
+        "heroSecondaryBtnAr": { "type": "string", "maxLength": 80 },
+        "heroSecondaryBtnEn": { "type": "string", "maxLength": 80 },
+        "heroSecondaryTarget": { "type": "string", "enum": ["shop", "custom-request", "appointments", "contact", "about"] },
+        "customSectionEyebrowAr": { "type": "string", "maxLength": 160 },
+        "customSectionEyebrowEn": { "type": "string", "maxLength": 160 },
+        "customSectionTitleAr": { "type": "string", "maxLength": 160 },
+        "customSectionTitleEn": { "type": "string", "maxLength": 160 },
+        "customSectionDescAr": { "type": "string", "maxLength": 800 },
+        "customSectionDescEn": { "type": "string", "maxLength": 800 },
+        "customSectionImageUrl": { "type": "string", "maxLength": 1200 },
+        "readySectionEyebrowAr": { "type": "string", "maxLength": 160 },
+        "readySectionEyebrowEn": { "type": "string", "maxLength": 160 },
+        "readySectionTitleAr": { "type": "string", "maxLength": 160 },
+        "readySectionTitleEn": { "type": "string", "maxLength": 160 },
+        "readySectionDescAr": { "type": "string", "maxLength": 800 },
+        "readySectionDescEn": { "type": "string", "maxLength": 800 },
+        "promoBannerEnabled": { "type": "boolean" },
+        "promoBannerTitleAr": { "type": "string", "maxLength": 160 },
+        "promoBannerTitleEn": { "type": "string", "maxLength": 160 },
+        "promoBannerDescAr": { "type": "string", "maxLength": 500 },
+        "promoBannerDescEn": { "type": "string", "maxLength": 500 },
+        "promoBannerImageUrl": { "type": "string", "maxLength": 1200 },
+        "promoBannerBtnAr": { "type": "string", "maxLength": 80 },
+        "promoBannerBtnEn": { "type": "string", "maxLength": 80 },
+        "promoBannerTarget": { "type": "string", "enum": ["shop", "custom-request", "appointments", "contact", "about"] },
+        "aboutEyebrowAr": { "type": "string", "maxLength": 160 },
+        "aboutEyebrowEn": { "type": "string", "maxLength": 160 },
+        "aboutTitleAr": { "type": "string", "maxLength": 200 },
+        "aboutTitleEn": { "type": "string", "maxLength": 200 },
+        "aboutDescAr": { "type": "string", "maxLength": 1200 },
+        "aboutDescEn": { "type": "string", "maxLength": 1200 },
+        "aboutImageUrl": { "type": "string", "maxLength": 1200 },
+        "qualityEyebrowAr": { "type": "string", "maxLength": 160 },
+        "qualityEyebrowEn": { "type": "string", "maxLength": 160 },
+        "qualityTitleAr": { "type": "string", "maxLength": 200 },
+        "qualityTitleEn": { "type": "string", "maxLength": 200 },
+        "qualityDescAr": { "type": "string", "maxLength": 1200 },
+        "qualityDescEn": { "type": "string", "maxLength": 1200 },
+        "qualityImageUrl": { "type": "string", "maxLength": 1200 },
+        "contactStripTitleAr": { "type": "string", "maxLength": 200 },
+        "contactStripTitleEn": { "type": "string", "maxLength": 200 },
+        "contactStripDescAr": { "type": "string", "maxLength": 400 },
+        "contactStripDescEn": { "type": "string", "maxLength": 400 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["heroTitleAr", "heroTitleEn", "heroSubtitleAr", "heroSubtitleEn", "heroImageUrl", "heroPrimaryBtnAr", "heroPrimaryBtnEn", "heroPrimaryTarget", "heroSecondaryBtnAr", "heroSecondaryBtnEn", "heroSecondaryTarget", "customSectionEyebrowAr", "customSectionEyebrowEn", "customSectionTitleAr", "customSectionTitleEn", "customSectionDescAr", "customSectionDescEn", "customSectionImageUrl", "readySectionEyebrowAr", "readySectionEyebrowEn", "readySectionTitleAr", "readySectionTitleEn", "readySectionDescAr", "readySectionDescEn", "promoBannerEnabled", "promoBannerTitleAr", "promoBannerTitleEn", "promoBannerDescAr", "promoBannerDescEn", "promoBannerImageUrl", "promoBannerBtnAr", "promoBannerBtnEn", "promoBannerTarget", "aboutEyebrowAr", "aboutEyebrowEn", "aboutTitleAr", "aboutTitleEn", "aboutDescAr", "aboutDescEn", "aboutImageUrl", "contactStripTitleAr", "contactStripTitleEn", "contactStripDescAr", "contactStripDescEn", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Public furniture categories catalog."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Furniture products; public can read active items only, admins manage all."
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Isolated customer PII records; readable only by admin or owning authenticated user."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Orders collection; public create with status NEW and atomic orderTracking doc; readable only by admin or owner."
+    },
+    "/orderItems/{itemId}": {
+      "schema": { "$ref": "#/entities/OrderItem" },
+      "description": "Immutable snapshot line items tied to an order created in the same batch."
+    },
+    "/orderTracking/{trackingId}": {
+      "schema": { "$ref": "#/entities/OrderTracking" },
+      "description": "PII-free tracking status documents keyed by SHA-256 hash of orderNumber::phone."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Workshop visit and measurement appointment requests; public create, admin manage."
+    },
+    "/customRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/CustomRequest" },
+      "description": "Custom woodworking design inquiries; public create, admin manage."
+    },
+    "/adminUsers/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized admin role registry keyed by Firebase Auth UID."
+    },
+    "/storeSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Public store configuration at doc 'public' and internal metadata."
+    }
+  }
+}

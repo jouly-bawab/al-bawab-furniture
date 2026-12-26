@@ -1,0 +1,49 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Global default deny
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isVerified() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerified() && request.auth.token.email == 'joulybawab6@gmail.com';
+    }
+
+    function isValidImageUpload() {
+      return request.resource != null
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|jpg|png|webp|avif)');
+    }
+
+    // Storefront assets managed strictly by authorized admins
+    match /products/{fileName} {
+      allow read: if true;
+      allow create, update: if isBootstrappedAdmin() && isValidImageUpload();
+      allow delete: if isBootstrappedAdmin();
+    }
+
+    match /categories/{fileName} {
+      allow read: if true;
+      allow create, update: if isBootstrappedAdmin() && isValidImageUpload();
+      allow delete: if isBootstrappedAdmin();
+    }
+
+    match /homepage/{fileName} {
+      allow read: if true;
+      allow create, update: if isBootstrappedAdmin() && isValidImageUpload();
+      allow delete: if isBootstrappedAdmin();
+    }
+
+    // Customer reference image uploads (write-only for public, admin can read/delete)
+    match /custom-requests/{fileName} {
+      allow read, delete: if isBootstrappedAdmin();
+      allow create: if isValidImageUpload();
+    }
+  }
+}
