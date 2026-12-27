@@ -1,4 +1,4 @@
-import { Download, ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
+import { ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { OFFICIAL_ESTABLISHED_YEAR } from '../data/demoCatalog';
 import { getText } from '../lib/i18n';
@@ -75,16 +75,7 @@ export function Footer() {
               </div>
             )}
 
-            <div className="pt-2">
-              <a
-                href="/api/export-zip"
-                download="al-bawab-furniture-source.zip"
-                className="inline-flex items-center gap-2 text-xs font-medium text-[#C4A574] hover:text-[#FAF7F2] transition-colors border border-[#5C402E] px-3.5 py-2"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span>{t.actions.downloadZip}</span>
-              </a>
-            </div>
+           
           </div>
 
           {/* Ready-to-Buy Categories */}
